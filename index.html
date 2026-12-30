@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重力探勘小筆記｜零長彈簧、背斜、斷層上盤與作業一結果</title>
+<meta name="description" content="以手繪風互動網站說明零長彈簧、布蓋重力異常中背斜與斷層上盤的正負號，並呈現作業一 P–P' 剖面重磁試算結果。">
+<style>
+:root{
+  --ink:#26324d; --ink2:#3d4b68; --paper:#fff8e8; --paper2:#fffdf4;
+  --red:#d94f3d; --blue:#2b5ea7; --green:#2e7d5b; --orange:#e07a4a;
+  --yellow:#ffe58a; --tape:rgba(255,229,138,.72); --line:#9db4d6;
+  --shadow:4px 5px 0 rgba(38,50,77,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:96px}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255,213,79,.28), transparent 45%),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(43,94,167,.10) 31px 32px),
+    linear-gradient(90deg, transparent 0 54px, rgba(217,79,61,.16) 54px 56px, transparent 56px),
+    var(--paper);
+  line-height:1.75;
+}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:99}
+nav{
+  position:sticky; top:0; z-index:50;
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;
+  padding:10px 14px; background:rgba(255,248,232,.94); border-bottom:3px solid var(--ink);
+  box-shadow:0 3px 0 rgba(38,50,77,.12);
+}
+nav .brand{font-family:"DFKai-SB","標楷體","Segoe Print",cursive; font-weight:700; margin-right:auto; font-size:1.15rem}
+nav a{
+  color:var(--ink); text-decoration:none; font-weight:700; padding:4px 13px;
+  border:2.5px solid var(--ink); background:#fffdf4;
+  border-radius:225px 15px 255px 15px/15px 255px 15px 225px;
+}
+nav a:hover{background:var(--yellow); transform:rotate(-1deg)}
+.wrap{max-width:1180px; margin:0 auto; padding:22px 18px 70px}
+.hero{text-align:center; padding:28px 10px 8px}
+.eyebrow{display:inline-block; transform:rotate(-2deg); background:var(--red); color:white; font-weight:700; padding:3px 14px; border:2px solid var(--ink); border-radius:15px 225px 15px 255px/225px 15px 255px 15px; box-shadow:var(--shadow)}
+h1{
+  font-family:"DFKai-SB","標楷體","Segoe Print","Comic Sans MS",cursive;
+  font-size:clamp(2.2rem,6vw,4rem); line-height:1.2; margin:16px 0 8px; letter-spacing:.02em;
+}
+h1 .marker{background:linear-gradient(transparent 62%, rgba(255,213,79,.85) 62%); padding:0 .1em}
+.subtitle{font-size:clamp(1.02rem,2.4vw,1.3rem); color:var(--ink2); margin:6px auto 18px; max-width:850px}
+.doodle-rule{width:min(680px,86%); height:18px; margin:0 auto}
+.quick{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:26px 0 34px; text-align:left}
+.sticky{
+  position:relative; background:#fff3a6; border:2.5px solid var(--ink); padding:20px 18px 16px;
+  box-shadow:var(--shadow); min-height:170px;
+}
+.sticky:nth-child(1){transform:rotate(-1.6deg)}
+.sticky:nth-child(2){transform:rotate(1.2deg); background:#ffd9c9}
+.sticky:nth-child(3){transform:rotate(-.8deg); background:#cfe8ff}
+.sticky::before{content:""; position:absolute; top:-14px; left:50%; width:92px; height:24px; margin-left:-46px; background:var(--tape); border:1px dashed rgba(38,50,77,.35); transform:rotate(-3deg)}
+.sticky::after{content:""; position:absolute; top:8px; left:50%; width:13px; height:13px; margin-left:-6px; border-radius:50%; background:var(--red); border:2px solid var(--ink)}
+.sticky b{display:block; font-family:"DFKai-SB","標楷體",cursive; font-size:1.25rem; margin:6px 0 4px}
+.sticky p{margin:4px 0 12px}
+.sticky a{font-weight:800; color:var(--blue)}
+.card{
+  position:relative; background:rgba(255,253,244,.92); border:3px solid var(--ink);
+  border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
+  box-shadow:var(--shadow); padding:28px 28px 30px; margin:34px 0;
+}
+.card:nth-of-type(odd){transform:rotate(-.18deg)}
+.card:nth-of-type(even){transform:rotate(.16deg)}
+.card::before{content:""; position:absolute; top:-16px; left:54px; width:118px; height:28px; background:var(--tape); border:1px dashed rgba(38,50,77,.3); transform:rotate(-4deg)}
+.card:nth-of-type(even)::before{left:auto; right:64px; transform:rotate(5deg)}
+h2{
+  font-family:"DFKai-SB","標楷體","Segoe Print",cursive; font-size:clamp(1.65rem,4vw,2.35rem);
+  margin:2px 0 14px; line-height:1.3;
+}
+h2 .qno{display:inline-block; background:var(--yellow); border:2.5px solid var(--ink); border-radius:50%; width:48px; height:48px; line-height:44px; text-align:center; margin-right:10px; transform:rotate(-6deg)}
+h3{font-family:"DFKai-SB","標楷體",cursive; font-size:1.35rem; margin:20px 0 6px}
+p{margin:8px 0}
+.small{font-size:.93rem; color:var(--ink2)}
+.callout{
+  border:3px dashed var(--red); background:rgba(255,233,199,.65); padding:14px 18px; margin:16px 0;
+  border-radius:18px 225px 18px 255px/225px 18px 255px 18px;
+}
+.callout.blue{border-color:var(--blue); background:rgba(207,232,255,.5)}
+.callout.green{border-color:var(--green); background:rgba(207,240,220,.55)}
+.callout strong{font-size:1.08rem}
+.grid2{display:grid; grid-template-columns:1.05fr .95fr; gap:26px; align-items:start}
+.lab{
+  border:2.5px solid var(--ink); background:#fffef9; padding:16px 16px 18px;
+  border-radius:18px 255px 18px 225px/225px 18px 255px 18px; box-shadow:3px 4px 0 rgba(38,50,77,.14);
+}
+.lab h3{margin:0 0 6px; text-align:center}
+.lab svg{width:100%; height:auto; display:block}
+.controls{display:grid; gap:10px; margin-top:10px}
+.ctrl{display:grid; grid-template-columns:104px 1fr 92px; gap:8px; align-items:center; font-weight:700}
+.ctrl output{text-align:right; font-variant-numeric:tabular-nums; background:var(--yellow); border:2px solid var(--ink); padding:0 6px; border-radius:10px}
+input[type=range]{accent-color:var(--red); width:100%; height:26px}
+.btnrow{display:flex; flex-wrap:wrap; gap:9px; margin:12px 0}
+button,.btn{
+  font:inherit; font-weight:800; color:var(--ink); cursor:pointer; background:#fffdf4;
+  border:2.5px solid var(--ink); padding:6px 14px;
+  border-radius:225px 15px 255px 15px/15px 255px 15px 225px; box-shadow:2px 3px 0 rgba(38,50,77,.18);
+}
+button:hover,.btn:hover{background:var(--yellow); transform:translateY(-1px) rotate(-.5deg)}
+button[aria-pressed="true"],button.active{background:var(--ink); color:#fff8e8}
+.readout{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.readout div{border:2px dashed var(--ink2); padding:8px 10px; background:rgba(255,229,138,.35); text-align:center}
+.readout b{display:block; font-size:1.25rem; font-variant-numeric:tabular-nums}
+.badge{display:inline-block; font-weight:900; padding:2px 12px; border:2.5px solid var(--ink); border-radius:255px 15px 225px 15px/15px 225px 15px 255px; background:#fff}
+.badge.pos{background:#ffc9b8} .badge.neg{background:#bcd9ff} .badge.zero{background:#e7e7e7}
+.meter{height:18px; border:2.5px solid var(--ink); background:#fff; position:relative; margin-top:6px}
+.meter i{position:absolute; inset:0 auto 0 0; width:10%; background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#ff8a70 8px 16px); transition:width .25s}
+.formula{font-family:Georgia,serif; font-size:1.08rem; background:#eef4ff; border:2px solid var(--blue); padding:8px 12px; text-align:center; margin:12px 0}
+ol.steps{padding-left:1.4em} ol.steps li{margin:8px 0}
+table{border-collapse:separate; border-spacing:0; width:100%; margin:14px 0; font-size:.95rem; overflow:hidden}
+th,td{border:2px solid var(--ink); padding:7px 9px; text-align:center; background:#fffef9}
+th{background:#26324d; color:#fff8e8; font-family:"DFKai-SB","標楷體",cursive}
+tr[data-detail]{cursor:pointer}
+tr[data-detail]:hover td{background:#fff3a6}
+tr.active td{background:var(--yellow)!important}
+.tablewrap{overflow-x:auto; border:3px solid var(--ink); padding:4px; background:#fffdf4; transform:rotate(-.2deg)}
+.stats{display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin:16px 0 20px; align-items:start}
+.stat{background:#fff; border:2.5px solid var(--ink); padding:10px 8px; text-align:center; box-shadow:3px 3px 0 rgba(38,50,77,.15)}
+.stat:nth-child(odd){transform:rotate(-1deg)} .stat:nth-child(even){transform:rotate(1deg)}
+.stat b{display:block; font-size:1.45rem; line-height:1.25; font-variant-numeric:tabular-nums}
+.stat span{font-size:.86rem; font-weight:700; color:var(--ink2)}
+.sectionbox{border:3px solid var(--ink); background:#fffef9; padding:10px; box-shadow:var(--shadow)}
+#sectionSvg{width:100%; height:auto; display:block}
+#sectionSvg [data-detail]{cursor:pointer; outline:none}
+#sectionSvg [data-detail]:hover .hot,#sectionSvg [data-detail].active .hot{stroke:var(--red); stroke-width:4}
+#sectionSvg .depth-label,#sectionSvg .body-label{transition:opacity .25s}
+#sectionSvg.hide-depths .depth-label{opacity:0}
+#sectionSvg.hide-bodies .body-label{opacity:0}
+.detailbox{border:3px dashed var(--blue); background:rgba(207,232,255,.42); padding:14px 18px; margin:14px 0}
+.detailbox h3{margin-top:0}
+.chartwrap{position:relative; border:3px solid var(--ink); background:#fffef9; padding:6px; box-shadow:var(--shadow)}
+canvas{width:100%; display:block}
+#hwChart{height:390px; cursor:crosshair}
+#hwResidual{height:165px}
+.figgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.figcard{margin:0;border:2.5px solid var(--ink);background:#fff;padding:8px;box-shadow:3px 3px 0 rgba(38,50,77,.15)}
+.figcard:nth-child(odd){transform:rotate(-.5deg)}
+.figcard:nth-child(even){transform:rotate(.5deg)}
+.figbtn{display:block;width:100%;padding:0;border:none;box-shadow:none;background:none;cursor:zoom-in}
+.figbtn:hover{transform:none;background:none}
+.figbtn img{width:100%;height:auto;display:block}
+.figcard figcaption{font-weight:700;text-align:center;padding:7px 4px 2px}
+.figcard figcaption span{display:block;font-weight:400;font-size:.9rem;color:var(--ink2)}
+.lightbox{position:fixed;inset:0;background:rgba(38,50,77,.85);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.lightbox.open{display:flex}
+.lightbox figure{margin:0;max-width:min(1100px,96vw);text-align:center}
+.lightbox img{max-width:100%;max-height:82vh;background:#fff;border:3px solid #fff8e8}
+.lightbox figcaption{color:#fff8e8;font-weight:800;margin-top:10px}
+.lightbox .close{position:absolute;top:14px;right:16px}
+@media (max-width:900px){.figgrid{grid-template-columns:1fr}}
+.tooltip{
+  position:absolute; pointer-events:none; display:none; z-index:5; max-width:260px;
+  background:#fffdf4; border:2.5px solid var(--ink); padding:8px 11px; font-size:.9rem; box-shadow:3px 3px 0 rgba(38,50,77,.2);
+}
+.checks{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:12px 0}
+.checks label{font-weight:800; border:2px solid var(--ink); padding:3px 10px; background:#fff; border-radius:15px 225px 15px 255px/225px 15px 255px 15px}
+.legend{display:flex; flex-wrap:wrap; gap:12px; font-weight:800; margin:8px 0}
+.sw{display:inline-block; width:30px; border-top:4px solid var(--blue); vertical-align:middle; margin-right:5px}
+.sw.calc{border-color:var(--red)} .sw.fault{border-color:#222} .sw.body{border-color:var(--green); border-top-style:dashed} .sw.obs{border-top-style:dotted}
+details{border:3px dashed var(--ink2); padding:12px 16px; margin:18px 0; background:#fffdf4}
+summary{font-family:"DFKai-SB","標楷體",cursive; font-size:1.2rem; font-weight:700; cursor:pointer}
+details img{width:100%; height:auto; border:2.5px solid var(--ink); margin-top:12px; background:#fff}
+footer{text-align:center; color:var(--ink2); padding:10px 20px 34px}
+footer a{color:var(--blue); font-weight:700}
+@media (max-width:900px){
+  .quick{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav .brand{margin-right:0}
+  .card{padding:22px 17px 24px}
+  .ctrl{grid-template-columns:92px 1fr 80px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important; transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#hw1">跳到作業一結果</a>
+<nav aria-label="頁面導覽">
+  <span class="brand">✏️ 重力探勘小筆記</span>
+  <a href="#spring">① 零長彈簧</a>
+  <a href="#anticline">② 背斜</a>
+  <a href="#fault">③ 斷層上盤</a>
+  <a href="#hw1">④ 作業一結果</a>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">地球物理探勘實習 · 手寫重點牆</span>
+  <h1>重力只看<span class="marker">密度差</span>！</h1>
+  <p class="subtitle">先回答三個觀念問題：零長彈簧為什麼靈敏？背斜為什麼常是正異常？斷層上盤為什麼在某些情況下也是正異常？最後用互動剖面與我試算表匯出的結果圖，檢查作業一。</p>
+  <svg class="doodle-rule" viewBox="0 0 680 18" aria-hidden="true"><path d="M4 12 C120 3,240 16,340 8 S560 4,676 11" fill="none" stroke="#d94f3d" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="quick">
+    <div class="sticky"><b>① 零長彈簧</b><p>等效原長為零的特殊彈簧。目的是把系統週期拉長，讓微小重力變化造成較大的位移。</p><a href="#spring">去拉拉看週期 →</a></div>
+    <div class="sticky"><b>② 背斜常是正的</b><p>因為背斜核心常是較老、較緻密的岩層被抬起來；若核心較輕，反而會變成負異常。</p><a href="#anticline">改密度差試試 →</a></div>
+    <div class="sticky"><b>③ 上盤可以是正的</b><p>逆衝斷層把緻密深部岩層推到淺部時，上盤一側密度較大，就呈現相對正異常。</p><a href="#fault">切換斷層情境 →</a></div>
+  </div>
+</header>
+
+<main>
+<!-- ============ Q1 SPRING ============ -->
+<section class="card" id="spring">
+  <h2><span class="qno">1</span>零長彈簧是什麼？</h2>
+  <div class="callout"><strong>一句話：</strong>零長彈簧是一種特別繞製的彈簧，沒有外力時它的「等效長度」為零；受力時，拉力與彈簧的<b>全長</b>成正比，而不只是與伸長量成正比。它是傳統相對重力儀大幅提高靈敏度的關鍵機件。</div>
+  <div class="grid2">
+    <div>
+      <h3>設計目的：把微小重力變化放大到量得到</h3>
+      <p>探勘要找的異常通常只有 <b>0.1～數十 mGal</b>，約是地表重力 g ≈ 980,000 mGal 的 10⁻⁷～10⁻⁵。以普通彈簧系統來說，要分辨 0.01 mGal，重錘位移往往只有幾奈米，幾乎無法直接讀出。</p>
+      <p>零長彈簧斜拉在橫樑上，讓「彈簧力矩」近似抵消「重力力矩」隨橫樑傾斜產生的變化，使系統的有效剛度變小、<b>自然週期變得很長</b>。週期越長，同樣 Δg 造成的位移越大，儀器越靈敏。</p>
+
+      <h3>原理：週期越長，位移按 T² 放大</h3>
+      <ol class="steps">
+        <li>重錘由橫樑與彈簧支撐，重力改變時，平衡位置會移動一點點。</li>
+        <li>虎克定律在增量形式下可寫成 kΔx = mΔg。</li>
+        <li>用系統自然週期 T = 2π√(m/k) 代換，得到  
+          <span class="formula" style="display:inline-block;margin:4px 0">Δx = (T/2π)² Δg</span></li>
+        <li>因此只要把等效週期 T 拉長，位移就按 T² 放大，再用光學、機械或電容感測把位移讀出來。</li>
+      </ol>
+      <div class="formula">例：T = 1 s、Δg = 0.01 mGal = 10⁻⁷ m/s² → Δx ≈ 2.5 nm</div>
+      <div class="callout blue"><strong>和本課 CG-6 的差別：</strong>CG-6 是石英彈簧重力儀，不讓重錘自由移動，而是用電容感測位移，再以靜電力把受測體拉回零點，量回饋電壓換算重力變化。零長彈簧是傳統機械式放大靈敏度的做法，兩者目的相同，方法不同。</div>
+      <table aria-label="普通彈簧與零長彈簧比較">
+        <tr><th></th><th>普通彈簧</th><th>零長彈簧</th></tr>
+        <tr><td><b>拉力關係</b></td><td>F = kΔx，只看伸長量</td><td>F = kL，與由零長參考點算起的全長成正比</td></tr>
+        <tr><td><b>等效原長</b></td><td>有實際未伸長長度 L₀</td><td>等效 L₀ = 0</td></tr>
+        <tr><td><b>對週期的幫助</b></td><td>一般系統週期較短</td><td>配合橫樑幾何可得到很長週期</td></tr>
+      </table>
+    </div>
+
+    <div class="lab" aria-label="零長彈簧互動實驗室">
+      <h3>🧪 彈簧實驗室：拉長週期看看</h3>
+      <svg id="springSvg" viewBox="0 0 440 300" role="img" aria-label="橫樑、彈簧與重錘示意圖">
+        <rect x="34" y="34" width="372" height="15" rx="6" fill="#c99a68" stroke="#26324d" stroke-width="3"/>
+        <path d="M96 49 L82 72 L110 72 Z" fill="#8a97ad" stroke="#26324d" stroke-width="3"/>
+        <line x1="62" y1="56" x2="378" y2="56" stroke="#26324d" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="62" cy="56" r="8" fill="#fff" stroke="#26324d" stroke-width="3"/>
+        <text x="36" y="26" font-size="16" font-weight="700" fill="#26324d">固定支架</text>
+        <text x="318" y="26" font-size="16" font-weight="700" fill="#d94f3d">橫樑（可微傾）</text>
+        <polyline id="springLine" points="" fill="none" stroke="#2b5ea7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <text id="springLabel" x="218" y="150" font-size="17" font-weight="800" fill="#2b5ea7">零長彈簧</text>
+        <g id="springMass">
+          <rect x="285" y="92" width="96" height="56" rx="10" fill="#f2c14e" stroke="#26324d" stroke-width="3.5"/>
+          <text x="333" y="116" text-anchor="middle" font-size="19" font-weight="800" fill="#26324d">重錘</text>
+          <text x="333" y="138" text-anchor="middle" font-size="13" fill="#26324d">mass m</text>
+        </g>
+        <path d="M405 148 l0 36 m0 0 l-9 -12 m9 12 l9 -12" stroke="#d94f3d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="414" y="172" font-size="16" font-weight="800" fill="#d94f3d">g</text>
+        <line id="eqLine" x1="238" y1="92" x2="282" y2="92" stroke="#d94f3d" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="238" y="84" font-size="13" fill="#d94f3d">原平衡位置</text>
+        <text x="36" y="278" font-size="15" fill="#26324d">⚠ 位移與擺動為放大顯示，方便觀察</text>
+      </svg>
+      <div class="btnrow" role="group" aria-label="彈簧模式範例">
+        <button type="button" id="btnOrdinary" aria-pressed="false">普通彈簧示範（T=1 s）</button>
+        <button type="button" id="btnZero" aria-pressed="true">零長彈簧系統（T=8 s）</button>
+      </div>
+      <div class="controls">
+        <label class="ctrl">系統週期 T
+          <input id="springT" type="range" min="0.5" max="12" step="0.5" value="8">
+          <output id="springTVal">8.0 s</output>
+        </label>
+        <label class="ctrl">重力變化 Δg
+          <input id="springDg" type="range" min="0.001" max="0.1" step="0.001" value="0.01">
+          <output id="springDgVal">0.010 mGal</output>
+        </label>
+      </div>
+      <div class="readout">
+        <div>估計位移 Δx<b id="springDx">— nm</b></div>
+        <div>位移尺度（對數）<div class="meter"><i id="springMeter"></i></div></div>
+      </div>
+      <p class="small" id="springModeText">零長彈簧：F = kL，等效原長為零。配合橫樑幾何，系統週期可拉長，靈敏度提高。</p>
+      <p class="small">公式：Δx = (T/2π)² Δg。把 T 從 1 s 拉到 8 s，位移理論上放大 8² = 64 倍。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q2a ANTICLINE ============ -->
+<section class="card" id="anticline">
+  <h2><span class="qno">2</span>背斜在布蓋重力異常中為什麼常是正的？</h2>
+  <div class="callout"><strong>先講結論：不是「背斜」這個形狀自動帶來正異常，而是背斜核心那一坨岩石通常比兩翼更緻密。</strong>布蓋異常只認密度差：Δρ &gt; 0 傾向正異常，Δρ &lt; 0 傾向負異常，Δρ = 0 則看不到。</div>
+  <div class="grid2">
+    <div>
+      <h3>為什麼核心通常比較重？</h3>
+      <ol class="steps">
+        <li><b>核心是較老、較深的地層：</b>埋藏時間長，壓密與膠結程度高，孔隙較少，密度通常較大。</li>
+        <li><b>背斜把深部緻密層拱起來：</b>同一測站下方，高密度核心更接近地表，額外質量對測點的向下引力較明顯。</li>
+        <li><b>兩翼多是較淺、較年輕的沉積層：</b>相對鬆散、密度較小，所以核心就形成側向的「密度突出」。</li>
+      </ol>
+      <h3>從布蓋異常的角度看</h3>
+      <p>布蓋修正已經扣掉「測點到基準面之間」假設均勻岩層的引力。修正後剩下的是<b>基準面以下橫向密度差</b>。如果背斜核心在基準面以下比旁邊重，測到的布蓋異常就會偏正；這和地形本身高不高是兩回事，不要把自由空間異常跟著地形起伏誤認為背斜訊號。</p>
+      <div class="callout green"><strong>反例一定要記得：</strong>若核心是鹽丘、含氣層、鬆散泥岩或低密度物質，Δρ &lt; 0，背斜就會是<b>負異常</b>；若密度和圍岩相同，背斜再大也看不到。判斷時必須結合鑽井、岩性與物性資料，不能只看形狀名稱。</div>
+    </div>
+    <div class="lab" aria-label="背斜密度差互動實驗室">
+      <h3>🧪 背斜實驗室：改核心密度差</h3>
+      <svg id="antiSection" viewBox="0 0 440 205" role="img" aria-label="背斜剖面示意圖">
+        <path d="M18 152 Q220 58 422 152" fill="none" stroke="#26324d" stroke-width="4"/>
+        <path d="M18 166 Q220 84 422 166" fill="none" stroke="#5b7aa6" stroke-width="3"/>
+        <path d="M18 181 Q220 108 422 181" fill="none" stroke="#7d9b76" stroke-width="3"/>
+        <path id="antiCore" d="M142 190 Q220 96 298 190 L286 198 L154 198 Z" stroke="#26324d" stroke-width="3"/>
+        <line x1="220" y1="52" x2="220" y2="150" stroke="#d94f3d" stroke-width="3" stroke-dasharray="7 6"/>
+        <circle cx="220" cy="144" r="7" fill="#d94f3d" stroke="#26324d" stroke-width="2.5"/>
+        <circle cx="220" cy="140" r="5" fill="#26324d"/>
+        <text x="232" y="138" font-size="15" font-weight="800" fill="#d94f3d">測站</text>
+        <text x="220" y="196" font-size="15" font-weight="800" text-anchor="middle" fill="#26324d">背斜核心</text>
+        <text x="34" y="44" font-size="15" fill="#26324d">較淺、較年輕地層</text>
+      </svg>
+      <svg id="antiCurveSvg" viewBox="0 0 440 175" role="img" aria-label="背斜重力曲線圖">
+        <line x1="46" y1="18" x2="46" y2="132" stroke="#26324d" stroke-width="3"/>
+        <line x1="46" y1="132" x2="420" y2="132" stroke="#26324d" stroke-width="3"/>
+        <line id="antiZero" x1="46" y1="75" x2="420" y2="75" stroke="#9aa7bd" stroke-width="2" stroke-dasharray="6 5"/>
+        <path id="antiCurve" d="" fill="none" stroke="#d94f3d" stroke-width="4" stroke-linecap="round"/>
+        <text x="4" y="78" font-size="13" font-weight="700" fill="#26324d">mGal</text>
+        <text x="180" y="158" font-size="14" fill="#26324d">測點位置 →</text>
+        <text id="antiPeakLabel" x="220" y="30" font-size="15" font-weight="800" text-anchor="middle" fill="#d94f3d"></text>
+      </svg>
+      <div class="controls">
+        <label class="ctrl">核心密度差 Δρ
+          <input id="antiDrho" type="range" min="-0.4" max="0.6" step="0.05" value="0.3">
+          <output id="antiDrhoVal">+0.30</output>
+        </label>
+        <label class="ctrl">核心中心深度
+          <input id="antiZ" type="range" min="1" max="3" step="0.25" value="2">
+          <output id="antiZVal">2.00 km</output>
+        </label>
+      </div>
+      <div class="readout">
+        <div>正上方異常約<b id="antiPeak">—</b></div>
+        <div>判讀<b><span class="badge pos" id="antiBadge">正異常</span></b></div>
+      </div>
+      <p class="small">曲線以半徑 1 km 球體近似核心：中心越淺，峰值越高、曲線越窄；把 Δρ 拉到負值，背斜就變成負異常。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q2b FAULT HANGING WALL ============ -->
+<section class="card" id="fault">
+  <h2><span class="qno">2</span>斷層上盤為什麼是正的？</h2>
+  <div class="callout"><strong>先講結論：上盤不是天生正異常。</strong>只有當「上盤那一側的岩石密度比較大」時，上盤側才會相對偏正。教材的例子是<b>逆衝斷層</b>：上盤被推上來，把較深、較緻密的地層帶到淺部。</div>
+  <div class="grid2">
+    <div>
+      <h3>什麼是上盤？</h3>
+      <p>斷層面把岩體切成兩塊：位在斷層面<b>上方</b>的那塊叫<b>上盤</b>（hanging wall），下方那塊叫<b>下盤</b>（footwall）。光知道名稱沒有用，還必須知道斷層面傾向、運動方向，以及兩側各是什麼岩性。</p>
+      <h3>逆衝時為什麼上盤偏正？</h3>
+      <ol class="steps">
+        <li>逆衝斷層的上盤向另一側推擠並抬升。</li>
+        <li>被推上來的常是較深部的基盤或老地層：埋得深、壓得實，密度較高。</li>
+        <li>下盤側若蓋著較輕的沉積層，或基盤較深，密度就相對小。</li>
+        <li>在布蓋異常圖上，於是出現「上盤側高、下盤側低」的階梯狀差異；梯度最陡的位置約在密度界面深度的斷層位置，不一定等於地表跡線。</li>
+      </ol>
+      <div class="callout green"><strong>反例：</strong>正斷層的上盤是向下掉的那塊，常被較新、較輕的沉積物填補，這時上盤側反而可能是<b>負異常</b>。所以判讀順序應是：先定兩側岩性與密度差，再談上盤／下盤名稱。</div>
+      <p class="small">作業一的階梯模型用垂直斷層近似，只能由基盤深淺判斷哪一側抬升、哪一側下陷；沒有斷層面傾角資料時，不宜直接把某一側武斷命名為上盤。</p>
+    </div>
+    <div class="lab" aria-label="斷層上盤密度差互動實驗室">
+      <h3>🧪 斷層實驗室：切換上盤情境</h3>
+      <svg id="faultSection" viewBox="0 0 440 255" role="img" aria-label="斷層剖面示意圖">
+        <rect x="18" y="58" width="404" height="172" fill="#f4e3b2" stroke="#26324d" stroke-width="3"/>
+        <polygon id="fwBase" points="18,150 216,150 185,230 18,230" fill="#8a97ad" stroke="#26324d" stroke-width="3"/>
+        <polygon id="hwBase" points="227,110 422,110 422,230 185,230" fill="#e07a4a" stroke="#26324d" stroke-width="3"/>
+        <line x1="18" y1="58" x2="422" y2="58" stroke="#26324d" stroke-width="5"/>
+        <line id="faultLine" x1="245" y1="58" x2="185" y2="230" stroke="#d94f3d" stroke-width="5"/>
+        <text x="36" y="44" font-size="17" font-weight="800" fill="#26324d">下盤 footwall</text>
+        <text x="430" y="44" text-anchor="end" font-size="17" font-weight="800" fill="#26324d">上盤 hanging wall</text>
+        <text x="330" y="92" font-size="14" font-weight="700" fill="#26324d">輕沉積層</text>
+        <text id="hwLabel" x="304" y="150" font-size="15" font-weight="800" fill="#26324d">緻密基盤被推淺 ↑</text>
+        <text x="52" y="205" font-size="14" fill="#fff">基盤</text>
+        <text x="176" y="98" text-anchor="end" font-size="14" font-weight="700" fill="#d94f3d">斷層面</text>
+      </svg>
+      <svg id="faultCurveSvg" viewBox="0 0 440 165" role="img" aria-label="斷層重力階梯曲線">
+        <line x1="46" y1="14" x2="46" y2="118" stroke="#26324d" stroke-width="3"/>
+        <line x1="46" y1="118" x2="420" y2="118" stroke="#26324d" stroke-width="3"/>
+        <line id="faultZero" x1="46" y1="66" x2="420" y2="66" stroke="#9aa7bd" stroke-width="2" stroke-dasharray="6 5"/>
+        <path id="faultCurve" d="" fill="none" stroke="#d94f3d" stroke-width="4" stroke-linecap="round"/>
+        <text x="180" y="148" font-size="14" fill="#26324d">測點位置（左：下盤側 → 右：上盤側）</text>
+      </svg>
+      <div class="btnrow" role="group" aria-label="斷層情境範例">
+        <button type="button" data-fault-preset="reverse" aria-pressed="true">逆衝：緻密層推淺</button>
+        <button type="button" data-fault-preset="normal" aria-pressed="false">正斷層：輕層填陷</button>
+        <button type="button" data-fault-preset="zero" aria-pressed="false">無密度差</button>
+      </div>
+      <div class="controls">
+        <label class="ctrl">上盤−下盤 Δρ
+          <input id="faultDrho" type="range" min="-0.5" max="0.5" step="0.01" value="0.37">
+          <output id="faultDrhoVal">+0.37</output>
+        </label>
+        <label class="ctrl">界面落差 t
+          <input id="faultT" type="range" min="0.2" max="1.5" step="0.05" value="0.8">
+          <output id="faultTVal">0.80 km</output>
+        </label>
+      </div>
+      <div class="readout">
+        <div>右側−左側平台差<b id="faultStep">—</b></div>
+        <div>上盤側判讀<b><span class="badge pos" id="faultBadge">相對正異常</span></b></div>
+      </div>
+      <p class="small" id="faultNote">逆衝情境：上盤把較緻密的深部地層推到淺部，密度差為正，曲線跨過斷層後抬高。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HW1 ============ -->
+<section class="card" id="hw1">
+  <h2><span class="qno">3</span>作業一結果：P–P′ 剖面</h2>
+  <p>以下是最終試算結果（<b>作業一_剖面重磁試算.xlsx</b>，2026-12-30 存檔版）：沿 P→P′ 共 <b>4 條斷層階梯</b>與 <b>3 個球體異常體</b>，同時擬合布蓋重力與總磁力。點下面的斷層、異常體或表格列，可以連動查看說明。</p>
+  <div class="stats" aria-label="擬合統計">
+    <div class="stat"><b>4</b><span>斷層階梯</span></div>
+    <div class="stat"><b>3</b><span>球體異常體</span></div>
+    <div class="stat"><b>0.391</b><span>重力 RMS (mGal)</span></div>
+    <div class="stat"><b>12.39</b><span>磁力 RMS (nT)</span></div>
+    <div class="stat"><b>0 / 0</b><span>重力／磁力基準值</span></div>
+    <div class="stat"><b>−0.5 / −10.8</b><span>斷層合計 高／低 (mGal)</span></div>
+  </div>
+
+  <h3>地下剖面怎麼讀（互動剖面）</h3>
+  <p class="small">橫軸為距 P 點距離（km，P 在左、P′ 在右），縱軸為深度（km，向下增加；垂向已放大）。藍線是基盤頂界面：左側淺基盤約 1.00 km，向 P′ 越過 F1 後下陷到約 2.15 km，形成槽地，再經 F2、F3、F4 階梯狀抬升到東端約 1.45 km。</p>
+  <div class="checks">
+    <label><input type="checkbox" id="showDepths" checked> 顯示界面深度</label>
+    <label><input type="checkbox" id="showBodies" checked> 顯示異常體名稱</label>
+    <span class="small">👉 點 F1–F4 或 A1–A3</span>
+  </div>
+  <div class="sectionbox">
+    <svg id="sectionSvg" viewBox="0 0 1000 400" role="img" aria-label="作業一 P–P' 地質剖面互動圖">
+      <defs>
+        <pattern id="hatchSed" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><rect width="14" height="14" fill="#f4e3b2"/><line x1="0" y1="0" x2="0" y2="14" stroke="#d8b96a" stroke-width="3"/></pattern>
+        <pattern id="hatchBase" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="16" height="16" fill="#93a5bd"/><line x1="0" y1="0" x2="0" y2="16" stroke="#647b9b" stroke-width="3"/></pattern>
+        <pattern id="hatchBody" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(48)"><rect width="12" height="12" fill="#ffb59d"/><line x1="0" y1="0" x2="0" y2="12" stroke="#d94f3d" stroke-width="2.5"/></pattern>
+      </defs>
+      <!-- sediment above basement -->
+      <path d="M60 66 L960 66 L960 183 L885 183 L885 217 L666 217 L666 209 L578 200 L578 234 L486 243 L486 145 L60 145 Z" fill="url(#hatchSed)" stroke="none"/>
+      <!-- basement below basement top -->
+      <path d="M60 315 L960 315 L960 183 L885 183 L885 217 L666 217 L666 209 L578 200 L578 234 L486 243 L486 145 L60 145 Z" fill="url(#hatchBase)" stroke="none"/>
+      <!-- surface (wavy) -->
+      <path d="M48 66 C180 60, 300 72, 470 65 S760 70, 952 64" fill="none" stroke="#26324d" stroke-width="5" stroke-linecap="round"/>
+      <!-- basement interface -->
+      <path class="hot" d="M60 145 L486 145 L486 243 L578 234 L578 200 L666 209 L666 217 L885 217 L885 183 L960 183" fill="none" stroke="#2b5ea7" stroke-width="4" stroke-linejoin="round"/>
+      <!-- depth labels -->
+      <g class="depth-label" font-size="17" font-weight="800" fill="#26324d" stroke="#fffdf4" stroke-width="4" paint-order="stroke">
+        <text x="205" y="136">1.00</text><text x="505" y="232">2.15</text><text x="592" y="196">1.65</text><text x="690" y="204">1.85</text><text x="895" y="174">1.45</text>
+        <text x="66" y="56">沉積層 ρ=2.30</text><text x="66" y="292">基盤 ρ=2.67</text>
+      </g>
+      <!-- fault groups -->
+      <g data-detail="F1" tabindex="0" role="button" aria-label="斷層1說明"><line class="hot" x1="486" y1="62" x2="486" y2="195" stroke="#d94f3d" stroke-width="3.5" stroke-dasharray="9 7"/><text x="486" y="48" text-anchor="middle" font-size="19" font-weight="900" fill="#d94f3d">F1</text></g>
+      <g data-detail="F2" tabindex="0" role="button" aria-label="斷層2說明"><line class="hot" x1="578" y1="62" x2="578" y2="218" stroke="#d94f3d" stroke-width="3.5" stroke-dasharray="9 7"/><text x="578" y="48" text-anchor="middle" font-size="19" font-weight="900" fill="#d94f3d">F2</text></g>
+      <g data-detail="F3" tabindex="0" role="button" aria-label="斷層3說明"><line class="hot" x1="666" y1="62" x2="666" y2="214" stroke="#d94f3d" stroke-width="3.5" stroke-dasharray="9 7"/><text x="666" y="48" text-anchor="middle" font-size="19" font-weight="900" fill="#d94f3d">F3</text></g>
+      <g data-detail="F4" tabindex="0" role="button" aria-label="斷層4說明"><line class="hot" x1="885" y1="62" x2="885" y2="201" stroke="#d94f3d" stroke-width="3.5" stroke-dasharray="9 7"/><text x="885" y="48" text-anchor="middle" font-size="19" font-weight="900" fill="#d94f3d">F4</text></g>
+      <!-- bodies -->
+      <g data-detail="A1" tabindex="0" role="button" aria-label="異常體1說明"><ellipse class="hot" cx="201" cy="205" rx="69" ry="92" fill="url(#hatchBody)" stroke="#d94f3d" stroke-width="3.5"/><circle cx="201" cy="205" r="5" fill="#26324d"/><text class="body-label" x="201" y="112" text-anchor="middle" font-size="19" font-weight="900" fill="#d94f3d" stroke="#fffdf4" stroke-width="4" paint-order="stroke">A1 安山岩／玄武岩</text></g>
+      <g data-detail="A2" tabindex="0" role="button" aria-label="異常體2說明"><ellipse class="hot" cx="582" cy="145" rx="34" ry="50" fill="url(#hatchBody)" stroke="#d94f3d" stroke-width="3.5"/><circle cx="582" cy="145" r="5" fill="#26324d"/><text class="body-label" x="582" y="86" text-anchor="middle" font-size="18" font-weight="900" fill="#d94f3d" stroke="#fffdf4" stroke-width="4" paint-order="stroke">A2 基盤岩</text></g>
+      <g data-detail="A3" tabindex="0" role="button" aria-label="異常體3說明"><ellipse class="hot" cx="806" cy="145" rx="45" ry="56" fill="url(#hatchBody)" stroke="#d94f3d" stroke-width="3.5"/><circle cx="806" cy="145" r="5" fill="#26324d"/><text class="body-label" x="806" y="80" text-anchor="middle" font-size="18" font-weight="900" fill="#d94f3d" stroke="#fffdf4" stroke-width="4" paint-order="stroke">A3 熱液換質岩</text></g>
+      <!-- axes -->
+      <g font-size="15" fill="#26324d" font-weight="700">
+        <line x1="60" y1="58" x2="60" y2="320" stroke="#26324d" stroke-width="3"/>
+        <line x1="60" y1="320" x2="960" y2="320" stroke="#26324d" stroke-width="3"/>
+        <text x="40" y="70">0</text><text x="40" y="151">1</text><text x="40" y="236">2</text><text x="40" y="319">3 km</text>
+        <text x="56" y="346">0</text><text x="140" y="346">2</text><text x="228" y="346">4</text><text x="316" y="346">6</text><text x="404" y="346">8</text><text x="482" y="346">10</text><text x="574" y="346">12</text><text x="662" y="346">14</text><text x="750" y="346">16</text><text x="838" y="346">18</text><text x="926" y="346">20</text>
+        <text x="430" y="378">距 P 點距離（km）　P (NW) → P′ (SE)</text>
+      </g>
+    </svg>
+  </div>
+  <div class="detailbox" aria-live="polite">
+    <h3 id="hwDetailTitle">點一下剖面或表格，查看每個構造</h3>
+    <p id="hwDetailText" style="margin:0">整體圖像：西側基盤淺（約 1.00 km），F1 之後進入較深的槽狀凹陷；東側再經階梯斷層逐步抬升。A1 是最強的緻密＋磁性異常體；A2 在槽地內提供小幅重力補償；A3 的密度與磁性差都極小，效應幾乎看不到。</p>
+  </div>
+
+  <h3>參數表（與 Excel 最終版一致）</h3>
+  <div class="tablewrap">
+    <table aria-label="作業一斷層參數表">
+      <tr><th>斷層</th><th>位置 x₀ (km)</th><th>落差 t (km)</th><th>中點深度 z (km)</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th><th>左／右界面深度 (km)</th><th>剖面意義</th></tr>
+      <tr data-detail="F1"><td><b>F1</b></td><td>9.70</td><td>1.15</td><td>1.575</td><td>−0.37</td><td>−0.012</td><td>1.00／2.15</td><td>主斷層：向 P′ 下陷，進入槽地</td></tr>
+      <tr data-detail="F2"><td><b>F2</b></td><td>11.80</td><td>0.40</td><td>1.85</td><td>+0.37</td><td>+0.012</td><td>2.05／1.65</td><td>向 P′ 抬升，槽地東界</td></tr>
+      <tr data-detail="F3"><td><b>F3</b></td><td>13.80</td><td>0.10</td><td>1.80</td><td>−0.175</td><td>−0.012</td><td>1.75／1.85</td><td>小幅向 P′ 下陷</td></tr>
+      <tr data-detail="F4"><td><b>F4</b></td><td>18.80</td><td>0.40</td><td>1.65</td><td>+0.37</td><td>+0.012</td><td>1.85／1.45</td><td>向 P′ 再抬升，接近剖面東端</td></tr>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table aria-label="作業一異常體參數表">
+      <tr><th>異常體</th><th>形狀</th><th>位置 x₀ (km)</th><th>中心深度 z (km)</th><th>半徑 R (km)</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th><th>岩性判讀</th></tr>
+      <tr data-detail="A1"><td><b>A1</b></td><td>球</td><td>3.22</td><td>1.70</td><td>1.57</td><td>+0.28</td><td>+0.020</td><td>安山岩／玄武岩侵入體（緻密＋磁性最強）</td></tr>
+      <tr data-detail="A2"><td><b>A2</b></td><td>球</td><td>11.90</td><td>1.00</td><td>0.75</td><td>+0.28</td><td>0</td><td>基盤（火成／變質岩）；模型中 Δχ 設 0，主要補重力</td></tr>
+      <tr data-detail="A3"><td><b>A3</b></td><td>球</td><td>17.00</td><td>1.00</td><td>1.00</td><td>+0.01</td><td>+0.0005</td><td>熱液換質岩（黏土化、破碎）；效應極弱</td></tr>
+    </table>
+  </div>
+  <p class="small">Δρ、Δχ 的「左／右」或「物體−圍岩」基準依 Excel 階梯符號約定：往 P′ 基盤變深時 Δρ、Δχ 為負（輕沉積層取代緻密磁性基盤）；往 P′ 抬升時為正。A1 跨沉積層與基盤，參數為等效值。</p>
+
+  <h3>作業一結果圖</h3>
+  <p>下面六張圖是我試算表匯出的原始圖檔（觀測 vs 計算、殘差、斷層與異常體各自貢獻），直接放在這裡，不是重新畫的。點任意一張可以放大看。</p>
+  <div class="figgrid">
+    <figure class="figcard"><button type="button" class="figbtn" data-zoom="assets/gravity-obs-calc.png" data-caption="重力：觀測 vs 計算"><img src="assets/gravity-obs-calc.png" alt="重力觀測與計算曲線圖（試算表原圖）"></button><figcaption>重力：觀測 vs 計算<span>藍點線＝觀測重力，紅線＝計算總和</span></figcaption></figure>
+    <figure class="figcard"><button type="button" class="figbtn" data-zoom="assets/gravity-residual.png" data-caption="重力殘差（觀測−計算）"><img src="assets/gravity-residual.png" alt="重力殘差圖（試算表原圖）"></button><figcaption>重力殘差（觀測−計算）<span>越接近 0 越好，銳峰附近會有雙峰殘差</span></figcaption></figure>
+    <figure class="figcard"><button type="button" class="figbtn" data-zoom="assets/magnetic-obs-calc.png" data-caption="磁力：觀測 vs 計算"><img src="assets/magnetic-obs-calc.png" alt="磁力觀測與計算曲線圖（試算表原圖）"></button><figcaption>磁力：觀測 vs 計算<span>藍點線＝觀測磁力，紅線＝計算總和</span></figcaption></figure>
+    <figure class="figcard"><button type="button" class="figbtn" data-zoom="assets/magnetic-residual.png" data-caption="磁力殘差（觀測−計算）"><img src="assets/magnetic-residual.png" alt="磁力殘差圖（試算表原圖）"></button><figcaption>磁力殘差（觀測−計算）<span>A1 強磁性體附近殘差最大，約 ±47 nT</span></figcaption></figure>
+    <figure class="figcard"><button type="button" class="figbtn" data-zoom="assets/gravity-contributions.png" data-caption="重力：斷層與異常體各自的貢獻"><img src="assets/gravity-contributions.png" alt="重力斷層合計與異常體合計貢獻圖（試算表原圖）"></button><figcaption>重力：誰貢獻了多少<span>黑線＝斷層合計（槽地低值），紅線＝異常體合計（A1、A2 尖峰）</span></figcaption></figure>
+    <figure class="figcard"><button type="button" class="figbtn" data-zoom="assets/magnetic-contributions.png" data-caption="磁力：斷層與異常體各自的貢獻"><img src="assets/magnetic-contributions.png" alt="磁力斷層合計與異常體合計貢獻圖（試算表原圖）"></button><figcaption>磁力：誰貢獻了多少<span>黑線＝斷層合計，紅線＝異常體合計（A1 偶極最明顯）</span></figcaption></figure>
+  </div>
+  <p class="small">判讀提醒：殘差若有一整段連續偏同一邊，通常代表還少一個構造或形狀不對；若只是尖峰旁正負交錯的雙峰殘差，多半是簡單球體近似與 500 m 網格內插造成的限制。</p>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="callout" style="margin:0"><strong>重力：RMS = 0.391 mGal</strong><br>低於課程建議約 0.5 mGal 的停手標準。最大殘差約 0.74 mGal，主要在強異常體附近與斷層轉折處，屬簡單形狀（直立階梯＋球體）近似的限制，不宜再硬加小球體壓低 RMS。</div>
+    <div class="callout blue" style="margin:0"><strong>磁力：RMS = 12.39 nT</strong><br>低於建議約 15 nT。最大殘差約 ±47 nT 出現在 A1 附近（約 2.5–3.7 km）：強磁性球體的解析形狀與由 500 m 網格內插的剖面，本來就容易在尖峰旁留下雙峰殘差。</div>
+  </div>
+
+  <details>
+    <summary>✏️ 看我的手繪原稿（已旋轉到正確方向）</summary>
+    <img src="assets/hand-sketch.jpg" alt="作業一手繪地質剖面原稿，標示沉積層、基盤深度、斷層位置與三個異常體">
+    <p class="small">手繪稿是參數定案前的草圖；正式數值以本頁參數表與 Excel 最終版為準（例如最東斷層在最終 Excel 為 x₀=18.80 km）。</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>最後帶走三句話</h2>
+  <ol class="steps" style="font-size:1.08rem">
+    <li><b>零長彈簧：</b>等效原長為零，讓系統週期變長；Δx ∝ T²Δg，所以能放大到量得到的位移。</li>
+    <li><b>背斜常為正：</b>因為緻密老岩層被拱起靠近測站；若核心較輕，背斜一樣可以是負異常。</li>
+    <li><b>上盤可以為正：</b>逆衝把緻密層推淺時上盤密度較大；正斷層或輕岩性上盤則可能為負。重力永遠只回答密度差，不回答形狀名稱。</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <p>資料來源：課程網站《重力探勘：原理、資料處理、實習與應用》第 1–3 章與公式頁；作業一最終試算表參數與觀測剖面（P–P′，每 0.1 km 一點）。</p>
+  <p><a href="https://oceanicdayi.github.io/2026_UTaipei_Gravity_Exploration/measure.html">第 1 章 怎麼量？</a> ·
+     <a href="https://oceanicdayi.github.io/2026_UTaipei_Gravity_Exploration/corrections.html">第 2 章 量到什麼？</a> ·
+     <a href="https://oceanicdayi.github.io/2026_UTaipei_Gravity_Exploration/processing.html">第 3 章 怎麼處理？</a> ·
+     <a href="https://oceanicdayi.github.io/2026_UTaipei_Gravity_Exploration/hw1.html">作業一說明</a></p>
+  <p>✏️ 手繪風互動頁：滑桿、情境按鈕、互動剖面，以及點圖放大都在瀏覽器端互動。</p>
+</footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大圖片">
+  <button type="button" class="close" id="lightboxClose">✕ 關閉</button>
+  <figure><img id="lightboxImg" src="" alt="放大後的作業一結果圖"><figcaption id="lightboxCaption"></figcaption></figure>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- Q1 spring lab ---------- */
+const springState={T:8,dg:0.01,mode:'zero'};
+function springDxNm(){
+  return Math.pow(springState.T/(2*Math.PI),2)*springState.dg*1e4; // dg mGal -> m/s2 (1e-5) -> nm (1e9)
+}
+function updateSpringLabels(){
+  $('springTVal').textContent=springState.T.toFixed(1)+' s';
+  $('springDgVal').textContent=springState.dg.toFixed(3)+' mGal';
+  const nm=springDxNm();
+  $('springDx').textContent=nm.toFixed(nm<10?2:(nm<100?1:0))+' nm';
+  const pct=clamp((Math.log10(Math.max(nm,0.01))+1)/4*100,2,100);
+  $('springMeter').style.width=pct+'%';
+  $('springLabel').textContent=springState.mode==='zero'?'零長彈簧':'普通彈簧';
+  $('springModeText').textContent=springState.mode==='zero'
+    ?'零長彈簧：F = kL，等效原長為零。配合橫樑幾何，系統週期可拉長，靈敏度提高。'
+    :'普通彈簧：F = kΔx。週期較短時，同樣的 Δg 只造成幾奈米位移，很難讀出。';
+}
+function springFrame(now){
+  const t=now*0.001;
+  const nm=springDxNm();
+  const eqPx=Math.min(46,5*Math.sqrt(Math.max(nm,0)));
+  const visualPeriod=0.7+springState.T*0.35;
+  const amp=Math.min(17,3+springState.T*1.1);
+  const topY=88+eqPx+Math.sin(t*2*Math.PI/visualPeriod)*amp;
+  const mass=$('springMass');
+  if(mass) mass.setAttribute('transform',`translate(0 ${topY-92})`);
+  const line=$('springLine');
+  if(line){
+    const x1=368,y1=56,x2=333,y2=topY+4,pts=[];const seg=7;
+    pts.push(`${x1},${y1}`);
+    for(let i=1;i<seg;i++){
+      const f=i/seg, xx=x1+(x2-x1)*f+(i%2?15:-15), yy=y1+(y2-y1)*f;
+      pts.push(`${xx.toFixed(1)},${yy.toFixed(1)}`);
+    }
+    pts.push(`${x2},${y2}`);
+    line.setAttribute('points',pts.join(' '));
+  }
+  requestAnimationFrame(springFrame);
+}
+$('springT').addEventListener('input',e=>{springState.T=parseFloat(e.target.value);updateSpringLabels();});
+$('springDg').addEventListener('input',e=>{springState.dg=parseFloat(e.target.value);updateSpringLabels();});
+$('btnOrdinary').addEventListener('click',()=>{
+  springState.mode='ordinary'; springState.T=1; $('springT').value=1;
+  $('btnOrdinary').setAttribute('aria-pressed','true'); $('btnZero').setAttribute('aria-pressed','false'); updateSpringLabels();
+});
+$('btnZero').addEventListener('click',()=>{
+  springState.mode='zero'; springState.T=8; $('springT').value=8;
+  $('btnZero').setAttribute('aria-pressed','true'); $('btnOrdinary').setAttribute('aria-pressed','false'); updateSpringLabels();
+});
+updateSpringLabels(); requestAnimationFrame(springFrame);
+
+/* ---------- Q2a anticline lab ---------- */
+function antiColor(drho){
+  const mix=(a,b,t)=>Math.round(a+(b-a)*t);
+  let r,g,bl;
+  if(drho>=0){const t=clamp(drho/0.6,0,1); r=mix(235,224,t); g=mix(235,122,t); bl=mix(235,74,t);}
+  else {const t=clamp(-drho/0.4,0,1); r=mix(235,143,t); g=mix(235,184,t); bl=mix(235,221,t);}
+  return `rgb(${r},${g},${bl})`;
+}
+function updateAnticline(){
+  const drho=parseFloat($('antiDrho').value), z=parseFloat($('antiZ').value), R=1;
+  $('antiDrhoVal').textContent=(drho>=0?'+':'')+drho.toFixed(2);
+  $('antiZVal').textContent=z.toFixed(2)+' km';
+  $('antiCore').setAttribute('fill',antiColor(drho));
+  const peak=27.96*drho*Math.pow(R,3)/(z*z);
+  $('antiPeak').textContent=peak.toFixed(2)+' mGal';
+  const badge=$('antiBadge');
+  if(drho>0.02){badge.textContent='正異常'; badge.className='badge pos';}
+  else if(drho<-0.02){badge.textContent='負異常'; badge.className='badge neg';}
+  else{badge.textContent='幾乎看不到'; badge.className='badge zero';}
+  const ymax=Math.max(2,Math.abs(peak)*1.3), L=46,Rr=420,T=18,B=132,mid=(T+B)/2;
+  const X=x=>L+(x+3)/6*(Rr-L), Y=v=>mid-(v/ymax)*(mid-T);
+  let d='';
+  for(let x=-3;x<=3.001;x+=0.1){
+    const u=x, v=27.96*drho*Math.pow(R,3)*z/Math.pow(u*u+z*z,1.5);
+    d+=(x===-3?'M':'L')+X(x).toFixed(1)+' '+Y(v).toFixed(1)+' ';
+  }
+  $('antiCurve').setAttribute('d',d);
+  $('antiZero').setAttribute('y1',Y(0)); $('antiZero').setAttribute('y2',Y(0));
+  const lab=$('antiPeakLabel');
+  lab.textContent=drho>0.02?`▲ +${Math.abs(peak).toFixed(1)}`:drho<-0.02?`▼ ${peak.toFixed(1)}`:'';
+  lab.setAttribute('y',drho>=0?Y(peak)-8:Y(peak)+20);
+  lab.setAttribute('fill',drho>=0?'#d94f3d':'#2b5ea7');
+}
+$('antiDrho').addEventListener('input',updateAnticline);
+$('antiZ').addEventListener('input',updateAnticline);
+updateAnticline();
+
+/* ---------- Q2b fault lab ---------- */
+const faultPresets={
+  reverse:{rel:0.37,hwY:112,note:'逆衝情境：上盤把較緻密的深部地層推到淺部，密度差為正，曲線跨過斷層後抬高。'},
+  normal:{rel:-0.37,hwY:188,note:'正斷層情境：上盤陷落、輕沉積層變厚。若上盤相對密度較小，曲線跨過斷層後降低。'},
+  zero:{rel:0,hwY:150,note:'無密度差情境：兩側密度相同。即使斷層幾何存在，重力也看不到階梯。'}
+};
+function faultXatY(y){return 245-60*(y-58)/172;}
+function updateFault(){
+  const rel=parseFloat($('faultDrho').value), t=parseFloat($('faultT').value);
+  $('faultDrhoVal').textContent=(rel>=0?'+':'')+rel.toFixed(2);
+  $('faultTVal').textContent=t.toFixed(2)+' km';
+  const step=41.94*rel*t;
+  $('faultStep').textContent=(step>=0?'+':'')+step.toFixed(2)+' mGal';
+  const badge=$('faultBadge');
+  if(rel>0.02){badge.textContent='相對正異常'; badge.className='badge pos';}
+  else if(rel<-0.02){badge.textContent='相對負異常'; badge.className='badge neg';}
+  else{badge.textContent='幾乎無異常'; badge.className='badge zero';}
+  $('hwBase').setAttribute('fill',antiColor(rel*1.2));
+  const ymax=Math.max(6,Math.abs(step)*1.35), L=46,Rr=420,T=14,B=118,midY=66;
+  const X=x=>L+(x+3)/6*(Rr-L), Y=v=>midY-(v/ymax)*(midY-T);
+  let d='';
+  for(let x=-3;x<=3.001;x+=0.1){
+    const v=step*(0.5+Math.atan(x/1.2)/Math.PI);
+    d+=(x===-3?'M':'L')+X(x).toFixed(1)+' '+Y(v).toFixed(1)+' ';
+  }
+  $('faultCurve').setAttribute('d',d);
+  $('faultZero').setAttribute('y1',Y(0)); $('faultZero').setAttribute('y2',Y(0));
+}
+function setFaultPreset(name){
+  const pr=faultPresets[name]; if(!pr) return;
+  $('faultDrho').value=pr.rel;
+  document.querySelectorAll('[data-fault-preset]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.faultPreset===name?'true':'false'));
+  const fx=faultXatY(pr.hwY);
+  $('hwBase').setAttribute('points',`${fx.toFixed(0)},${pr.hwY} 422,${pr.hwY} 422,230 185,230`);
+  $('hwLabel').textContent=name==='reverse'?'緻密基盤被推淺 ↑':name==='normal'?'輕沉積層陷落 ↓':'兩側密度相同';
+  $('faultNote').textContent=pr.note;
+  updateFault();
+}
+document.querySelectorAll('[data-fault-preset]').forEach(b=>b.addEventListener('click',()=>setFaultPreset(b.dataset.faultPreset)));
+$('faultDrho').addEventListener('input',updateFault);
+$('faultT').addEventListener('input',updateFault);
+setFaultPreset('reverse');
+
+/* ---------- HW1 model + charts ---------- */
+const HW1_OBS = {"x":[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4.0,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6.0,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7.0,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8.0,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9.0,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10.0,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11.0,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12.0,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13.0,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14.0,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15.0,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16.0,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17.0,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18.0,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19.0,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20.0,20.1,20.2,20.3,20.4],"g":[0.42,0.488,0.566,0.654,0.751,0.858,0.975,1.096,1.22,1.362,1.517,1.685,1.865,2.082,2.407,2.765,3.154,3.61,4.105,4.639,5.177,5.722,6.28,6.85,7.432,7.839,8.136,8.312,8.496,8.69,8.892,9.104,9.316,9.139,8.933,8.716,8.487,8.247,7.995,7.575,7.074,6.448,5.817,5.199,4.593,4.006,3.465,2.959,2.489,2.075,1.7,1.359,1.09,0.844,0.612,0.395,0.194,0.018,-0.126,-0.249,-0.375,-0.502,-0.631,-0.761,-0.895,-1.043,-1.184,-1.32,-1.45,-1.574,-1.693,-1.786,-1.872,-1.956,-2.048,-2.151,-2.264,-2.4,-2.576,-2.754,-2.935,-3.139,-3.351,-3.564,-3.777,-3.992,-4.21,-4.43,-4.652,-4.857,-5.1,-5.392,-5.689,-5.992,-6.299,-6.611,-6.923,-7.177,-7.414,-7.634,-7.838,-8.026,-8.198,-8.308,-8.374,-8.417,-8.433,-8.423,-8.385,-8.319,-8.232,-8.128,-8.007,-7.872,-7.738,-7.607,-7.567,-7.547,-7.54,-7.546,-7.564,-7.637,-7.809,-8.056,-8.321,-8.604,-8.905,-9.224,-9.547,-9.794,-10.035,-10.262,-10.477,-10.678,-10.866,-10.966,-11.019,-11.058,-11.089,-11.109,-11.116,-11.088,-11.007,-10.919,-10.824,-10.731,-10.647,-10.57,-10.498,-10.433,-10.374,-10.322,-10.277,-10.227,-10.201,-10.196,-10.193,-10.192,-10.193,-10.196,-10.201,-10.185,-10.161,-10.148,-10.147,-10.156,-10.177,-10.195,-10.208,-10.219,-10.227,-10.232,-10.234,-10.228,-10.213,-10.197,-10.178,-10.149,-10.104,-10.048,-9.971,-9.893,-9.816,-9.738,-9.661,-9.58,-9.472,-9.353,-9.238,-9.127,-9.021,-8.918,-8.818,-8.707,-8.591,-8.472,-8.35,-8.225,-8.098,-7.997,-7.911,-7.836,-7.769,-7.703,-7.639],"m":[-12.7,-16.5,-20.0,-23.3,-26.3,-29.1,-31.7,-34.7,-38.8,-44.1,-49.6,-55.6,-61.9,-68.9,-77.8,-88.3,-100.2,-108.1,-114.6,-120.1,-120.8,-118.4,-113.6,-106.4,-96.8,-81.3,-65.6,-50.0,-34.5,-19.0,-3.5,11.9,27.2,39.4,51.8,64.4,77.2,90.2,103.3,115.2,126.4,134.7,140.1,142.7,142.7,138.4,128.4,118.6,108.8,94.8,81.2,68.9,62.9,58.1,53.4,49.0,44.8,39.4,34.9,31.6,28.9,26.6,24.7,23.3,22.4,22.1,21.8,21.7,21.8,22.1,22.5,23.2,23.9,23.8,23.2,22.4,21.4,20.4,19.7,18.7,17.6,17.6,18.1,18.8,20.5,22.0,23.4,24.5,25.5,27.0,28.9,30.4,31.6,32.4,32.8,32.9,32.6,31.5,30.5,29.5,28.8,28.1,27.6,26.4,24.7,22.0,19.1,16.4,14.0,11.8,10.1,8.6,7.4,6.2,4.6,2.9,0.8,-1.4,-3.5,-5.6,-7.7,-9.4,-10.5,-11.2,-11.9,-12.5,-13.0,-13.4,-13.8,-14.2,-14.4,-14.7,-14.8,-15.0,-15.1,-15.4,-16.0,-16.8,-17.6,-18.2,-18.7,-18.5,-17.3,-16.3,-15.3,-14.5,-13.4,-12.0,-11.2,-10.8,-10.6,-10.6,-10.8,-10.7,-8.7,-6.1,-3.9,-2.2,-1.0,-0.2,0.1,0.6,1.1,1.3,1.2,0.8,0.1,-0.3,-0.6,-0.6,-0.3,-0.1,0.1,0.0,-0.7,-1.6,-2.6,-4.2,-6.4,-8.6,-10.2,-11.7,-13.2,-14.6,-16.0,-17.0,-17.3,-17.3,-17.2,-17.0,-16.7,-16.3,-15.7,-14.7,-13.9,-13.1,-12.5,-11.9,-11.3,-10.8,-10.0,-9.0,-7.8,-6.7,-5.6]};
+const HW_FAULTS=[
+  {id:'F1',x0:9.70,t:1.15,z:1.575,drho:-0.37,dchi:-0.012},
+  {id:'F2',x0:11.80,t:0.40,z:1.85,drho:0.37,dchi:0.012},
+  {id:'F3',x0:13.80,t:0.10,z:1.80,drho:-0.175,dchi:-0.012},
+  {id:'F4',x0:18.80,t:0.40,z:1.65,drho:0.37,dchi:0.012}
+];
+const HW_BODIES=[
+  {id:'A1',x0:3.22,z:1.70,R:1.57,drho:0.28,dchi:0.020},
+  {id:'A2',x0:11.90,z:1.00,R:0.75,drho:0.28,dchi:0},
+  {id:'A3',x0:17.00,z:1.00,R:1.00,drho:0.01,dchi:0.0005}
+];
+const MAG_F=45750,MP=0.077,MQ=-0.667,MS1=-0.108,MS2=0.122,MS3=2.0;
+function hwGravity(x){
+  let f=0,b=0;
+  for(const u of HW_FAULTS) f+=13.35*u.drho*u.t*(Math.PI/2+Math.atan((x-u.x0)/u.z));
+  for(const u of HW_BODIES){const d=x-u.x0; b+=27.96*u.drho*Math.pow(u.R,3)*u.z/Math.pow(d*d+u.z*u.z,1.5);}
+  return {fault:f,body:b,total:f+b};
+}
+function hwMagnetic(x){
+  let f=0,b=0;
+  for(const u of HW_FAULTS){const d=x-u.x0; f+=MAG_F/(2*Math.PI)*u.dchi*u.t*(MP*d+MQ*u.z)/(d*d+u.z*u.z);}
+  for(const u of HW_BODIES){const d=x-u.x0; b+=MAG_F*u.dchi*Math.pow(u.R,3)/3*(MS1*d*d+MS2*u.z*u.z+MS3*d*u.z)/Math.pow(d*d+u.z*u.z,2.5);}
+  return {fault:f,body:b,total:f+b};
+}
+const hwSeries={gravity:[],magnetic:[]};
+if(HW1_OBS){
+  HW1_OBS.x.forEach((x,i)=>{
+    const g=hwGravity(x), m=hwMagnetic(x);
+    hwSeries.gravity.push({x,obs:HW1_OBS.g[i],calc:g.total,fault:g.fault,body:g.body,res:HW1_OBS.g[i]-g.total});
+    hwSeries.magnetic.push({x,obs:HW1_OBS.m[i],calc:m.total,fault:m.fault,body:m.body,res:HW1_OBS.m[i]-m.total});
+  });
+}
+const chartState={mode:'gravity',hover:-1};
+function rmsOf(arr){return Math.sqrt(arr.reduce((s,d)=>s+d.res*d.res,0)/Math.max(arr.length,1));}
+function fitCanvas(c){
+  const r=c.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+  c.width=Math.max(300,r.width*dpr); c.height=Math.max(120,r.height*dpr);
+  const ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w:r.width,h:r.height};
+}
+function niceRange(vals){
+  let lo=Infinity,hi=-Infinity;
+  vals.forEach(v=>{if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
+  if(!isFinite(lo)){lo=-1;hi=1;}
+  if(hi-lo<1e-9){hi+=1;lo-=1;}
+  const pad=(hi-lo)*0.14; return {lo:lo-pad,hi:hi+pad};
+}
+function drawAxes(ctx,W,H,m,xLo,xHi,yLo,yHi,yLabel,fmt){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(38,50,77,.16)'; ctx.lineWidth=1; ctx.setLineDash([]);
+  ctx.font='12px Microsoft JhengHei'; ctx.fillStyle='#3d4b68'; ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const v=yLo+(yHi-yLo)*i/4, y=m.t+(m.b? (H-m.t-m.b)*(1-i/4):0);
+    ctx.beginPath(); ctx.moveTo(m.l,y); ctx.lineTo(W-m.r,y); ctx.stroke();
+    ctx.fillText(fmt(v),m.l-7,y+4);
+  }
+  ctx.strokeStyle='#26324d'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(m.l,m.t); ctx.lineTo(m.l,H-m.b); ctx.lineTo(W-m.r,H-m.b); ctx.stroke();
+  ctx.textAlign='center';
+  for(let xv=Math.ceil(xLo/5)*5;xv<=xHi;xv+=5){
+    const px=m.l+(xv-xLo)/(xHi-xLo)*(W-m.l-m.r);
+    ctx.fillText(String(xv),px,H-m.b+18);
+  }
+  ctx.save(); ctx.translate(16,(H)/2); ctx.rotate(-Math.PI/2); ctx.font='700 13px Microsoft JhengHei'; ctx.fillText(yLabel,0,0); ctx.restore();
+  ctx.font='700 13px Microsoft JhengHei'; ctx.fillText('距 P (km)　P (NW) → P′ (SE)',(W+m.l-m.r)/2+10,H-4);
+}
+function drawMain(){
+  const c=$('hwChart'); if(!c||!HW1_OBS) return;
+  const {ctx,w:W,h:H}=fitCanvas(c);
+  const data=hwSeries[chartState.mode];
+  const showObs=$('showObs').checked, showCalc=$('showCalc').checked, showF=$('showFaults').checked, showB=$('showBodiesChart').checked, notes=$('showNotes').checked;
+  const vals=[];
+  data.forEach(d=>{if(showObs)vals.push(d.obs); if(showCalc)vals.push(d.calc); if(showF)vals.push(d.fault); if(showB)vals.push(d.body);});
+  const {lo:yLo,hi:yHi}=niceRange(vals.length?vals:[0,1]);
+  const m={l:58,r:16,t:18,b:44}, xLo=data[0].x, xHi=data[data.length-1].x;
+  const X=x=>m.l+(x-xLo)/(xHi-xLo)*(W-m.l-m.r), Y=v=>m.t+(yHi-v)/(yHi-yLo)*(H-m.t-m.b);
+  const fmt=v=>chartState.mode==='gravity'?v.toFixed(1):Math.round(v).toString();
+  drawAxes(ctx,W,H,m,xLo,xHi,yLo,yHi,chartState.mode==='gravity'?'重力 (mGal)':'總磁力異常 (nT)',fmt);
+  if(yLo<0&&yHi>0){ctx.strokeStyle='rgba(38,50,77,.45)';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(m.l,Y(0));ctx.lineTo(W-m.r,Y(0));ctx.stroke();ctx.setLineDash([]);}
+  const line=(key,color,lw,dash)=>{
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.setLineDash(dash||[]); ctx.lineJoin='round'; ctx.lineCap='round';
+    data.forEach((d,i)=>{const px=X(d.x),py=Y(d[key]); i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  if(showF) line('fault','#26324d',2,[]);
+  if(showB) line('body','#2e7d5b',2.5,[7,4]);
+  if(showCalc) line('calc','#d94f3d',3,[]);
+  if(showObs){
+    ctx.beginPath(); ctx.strokeStyle='#2b5ea7'; ctx.lineWidth=2.5; ctx.setLineDash([2,5]); ctx.lineJoin='round';
+    data.forEach((d,i)=>{const px=X(d.x),py=Y(d.obs); i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  if(notes){
+    ctx.font='800 13px Microsoft JhengHei'; ctx.textAlign='center';
+    const nearest=x=>data.reduce((bi,d,i)=>Math.abs(d.x-x)<Math.abs(data[bi].x-x)?i:bi,0);
+    const ann=(x,txt,dy)=>{
+      const d=data[nearest(x)], px=X(d.x), py=Y(d.calc)+dy;
+      ctx.strokeStyle='#26324d'; ctx.fillStyle='#fffdf4'; ctx.fillRect(px-34,py-13,68,20); ctx.strokeRect(px-34,py-13,68,20);
+      ctx.fillStyle='#26324d'; ctx.fillText(txt,px,py+2);
+    };
+    if(chartState.mode==='gravity'){ann(3.22,'A1',-26);ann(11.9,'A2',-24);ann(9.7,'F1 槽地',28);}
+    else{ann(3.22,'A1 偶極',-24);ann(11.9,'F1–F2',30);}
+  }
+  if(chartState.hover>=0&&data[chartState.hover]){
+    const d=data[chartState.hover], px=X(d.x);
+    ctx.strokeStyle='rgba(217,79,61,.8)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(px,m.t); ctx.lineTo(px,H-m.b); ctx.stroke();
+    const dot=(v,col)=>{ctx.beginPath();ctx.arc(px,Y(v),5,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();};
+    if(showCalc)dot(d.calc,'#d94f3d'); if(showObs)dot(d.obs,'#2b5ea7');
+  }
+  $('rmsBadge').textContent=(chartState.mode==='gravity'?'重力 RMS ':'磁力 RMS ')+rmsOf(data).toFixed(chartState.mode==='gravity'?3:2)+(chartState.mode==='gravity'?' mGal':' nT');
+  drawResidual();
+}
+function drawResidual(){
+  const c=$('hwResidual'); if(!c||!HW1_OBS) return;
+  const {ctx,w:W,h:H}=fitCanvas(c); const data=hwSeries[chartState.mode];
+  const maxAbs=Math.max(1,...data.map(d=>Math.abs(d.res)))*1.2;
+  const m={l:58,r:16,t:14,b:38}, xLo=data[0].x,xHi=data[data.length-1].x;
+  const X=x=>m.l+(x-xLo)/(xHi-xLo)*(W-m.l-m.r), Y=v=>m.t+(maxAbs-v)/(2*maxAbs)*(H-m.t-m.b);
+  drawAxes(ctx,W,H,m,xLo,xHi,-maxAbs,maxAbs,'殘差',v=>chartState.mode==='gravity'?v.toFixed(1):Math.round(v).toString());
+  ctx.strokeStyle='#26324d'; ctx.setLineDash([6,5]); ctx.beginPath(); ctx.moveTo(m.l,Y(0)); ctx.lineTo(W-m.r,Y(0)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.strokeStyle='#d94f3d'; ctx.lineWidth=2.5; ctx.lineJoin='round';
+  data.forEach((d,i)=>{const px=X(d.x),py=Y(d.res); i?ctx.lineTo(px,py):ctx.moveTo(px,py);}); ctx.stroke();
+  ctx.font='800 13px Microsoft JhengHei'; ctx.textAlign='left'; ctx.fillStyle='#26324d';
+  ctx.fillText('殘差（觀測−計算）：越接近 0 越好',m.l+8,m.t+14);
+}
+function setMode(mode){
+  chartState.mode=mode; chartState.hover=-1; hideTip();
+  $('modeGravity').setAttribute('aria-pressed',mode==='gravity'?'true':'false');
+  $('modeMagnetic').setAttribute('aria-pressed',mode==='magnetic'?'true':'false');
+  drawMain();
+}
+document.querySelectorAll('.figbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $('lightboxImg').src=btn.dataset.zoom;
+    $('lightboxCaption').textContent=btn.dataset.caption||'';
+    $('lightbox').classList.add('open');
+  });
+});
+function closeLightbox(){$('lightbox').classList.remove('open');}
+$('lightboxClose').addEventListener('click',closeLightbox);
+$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+const tip=$('chartTip');
+function hideTip(){tip.style.display='none';}
+/* 圖表區改用試算表原圖，點圖放大功能見上方 lightbox */
+window.addEventListener('resize',()=>{drawMain();});
+drawMain();
+
+/* ---------- HW1 section detail linking ---------- */
+const HW_DETAIL={
+  F1:{title:'F1 主斷層 · x₀=9.70 km',text:'往 P′ 側基盤由 1.00 km 下陷到 2.15 km（落差 1.15 km），Δρ=−0.37、Δχ=−0.012（沉積層 2.30 減基盤 2.67）。這是進入槽狀凹陷的西界，斷層合計在此明顯下降。'},
+  F2:{title:'F2 斷層 · x₀=11.80 km',text:'往 P′ 側由約 2.05 km 抬升到 1.65 km（落差 0.40 km），Δρ=+0.37、Δχ=+0.012，是槽地東界；與 F1 合起來構成地塹／槽狀凹陷。'},
+  F3:{title:'F3 斷層 · x₀=13.80 km',text:'小落差 0.10 km：往 P′ 由 1.75 km 再下陷到 1.85 km，Δρ=−0.175、Δχ=−0.012。主要用來微調 13–15 km 附近的平台與殘差形狀。'},
+  F4:{title:'F4 斷層 · x₀=18.80 km',text:'往 P′ 由 1.85 km 抬升到 1.45 km（落差 0.40 km），Δρ=+0.37、Δχ=+0.012。它接近剖面東端，階梯尚未完全發展，約束比西側斷層弱。'},
+  A1:{title:'A1 球體 · 安山岩／玄武岩侵入體',text:'位置 3.22 km、中心深 1.70 km、半徑 1.57 km，Δρ=+0.28、Δχ=+0.020。密度與磁感率都高，造成最強的重力正峰（約 +10 mGal）和磁力一正一負偶極（約 +150／−125 nT）。跨沉積層與基盤，參數取等效值。'},
+  A2:{title:'A2 球體 · 基盤（火成／變質岩）',text:'位置 11.90 km、中心深 1.00 km、半徑 0.75 km，Δρ=+0.28、Δχ=0。位於槽地內，主要提供小幅重力正補償，讓 F1 的低槽不至於太低；磁力貢獻在模型中設為 0。'},
+  A3:{title:'A3 球體 · 熱液換質岩（黏土化、破碎）',text:'位置 17.00 km、中心深 1.00 km、半徑 1.00 km，但 Δρ 只有 +0.01、Δχ=+0.0005，幾何再大，異常仍極弱。它代表「有一個構造可能存在，但重磁場幾乎看不到它」。'}
+};
+function setDetail(id){
+  const d=HW_DETAIL[id]; if(!d) return;
+  $('hwDetailTitle').textContent=d.title;
+  $('hwDetailText').textContent=d.text;
+  document.querySelectorAll('[data-detail]').forEach(el=>el.classList.toggle('active',el.dataset.detail===id));
+}
+document.querySelectorAll('[data-detail]').forEach(el=>{
+  el.addEventListener('click',()=>setDetail(el.dataset.detail));
+  el.addEventListener('mouseenter',()=>setDetail(el.dataset.detail));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setDetail(el.dataset.detail);}});
+});
+$('showDepths').addEventListener('change',e=>$('sectionSvg').classList.toggle('hide-depths',!e.target.checked));
+$('showBodies').addEventListener('change',e=>$('sectionSvg').classList.toggle('hide-bodies',!e.target.checked));
+</script>
+</body>
+</html>
